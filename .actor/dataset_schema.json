@@ -1,0 +1,143 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "name": {
+            "title": "Name",
+            "type": "string",
+            "description": "Tool or repository name parsed from the HN title (or the repository slug)."
+        },
+        "domain": {
+            "title": "Domain",
+            "type": "string",
+            "description": "Website domain; \"github.com\" for open-source repositories."
+        },
+        "tagline": {
+            "title": "Tagline",
+            "type": "string",
+            "description": "Short description parsed from the HN title after the product name."
+        },
+        "url": {
+            "title": "URL",
+            "type": "string",
+            "description": "Canonical product URL or GitHub repository URL with tracking parameters removed."
+        },
+        "kind": {
+            "title": "Kind",
+            "type": "string",
+            "description": "\"product\" for Show HN / Launch HN websites, \"open-source\" for GitHub repositories."
+        },
+        "points": {
+            "title": "HN points",
+            "type": "integer",
+            "description": "Upvotes on Hacker News."
+        },
+        "comments": {
+            "title": "HN comments",
+            "type": "integer",
+            "description": "Number of comments on Hacker News."
+        },
+        "ai_score": {
+            "title": "AI relevance score",
+            "type": "integer",
+            "description": "Number of AI-related keywords found in the HN title and story text."
+        },
+        "hn_title": {
+            "title": "HN title",
+            "type": "string",
+            "description": "Original Hacker News story title."
+        },
+        "hn_url": {
+            "title": "HN discussion URL",
+            "type": "string",
+            "description": "Link to the Hacker News discussion."
+        },
+        "hn_id": {
+            "title": "HN item ID",
+            "type": "string",
+            "description": "Hacker News objectID."
+        },
+        "author": {
+            "title": "HN author",
+            "type": "string",
+            "description": "Username of the submitter."
+        },
+        "created_at": {
+            "title": "Created at",
+            "type": "string",
+            "description": "Submission date (YYYY-MM-DD)."
+        },
+        "github_repo": {
+            "title": "GitHub repository",
+            "type": "string",
+            "description": "owner/repo slug, empty for non-GitHub products."
+        },
+        "github_verified": {
+            "title": "GitHub verified",
+            "type": "boolean",
+            "description": "True when the repository was confirmed to exist (GitHub API or public repository page); false when it could not be confirmed or for non-GitHub products."
+        },
+        "github_enriched": {
+            "title": "GitHub enriched",
+            "type": "boolean",
+            "description": "True when stars, language, topics etc. were fetched from the GitHub API for this repository."
+        },
+        "github_stars": {
+            "title": "GitHub stars",
+            "type": "integer",
+            "description": "Repository star count (when enrichment is enabled)."
+        },
+        "github_forks": {
+            "title": "GitHub forks",
+            "type": "integer",
+            "description": "Repository fork count."
+        },
+        "github_language": {
+            "title": "GitHub language",
+            "type": "string",
+            "description": "Primary programming language reported by GitHub."
+        },
+        "github_topics": {
+            "title": "GitHub topics",
+            "type": "string",
+            "description": "Comma-separated repository topics."
+        },
+        "github_pushed": {
+            "title": "Last push",
+            "type": "string",
+            "description": "Date of the last push (YYYY-MM-DD)."
+        },
+        "github_license": {
+            "title": "GitHub license",
+            "type": "string",
+            "description": "SPDX license identifier, if detected."
+        },
+        "github_archived": {
+            "title": "GitHub archived",
+            "type": "boolean",
+            "description": "Whether the repository is archived."
+        },
+        "github_description": {
+            "title": "GitHub description",
+            "type": "string",
+            "description": "Repository description from GitHub."
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "AI tools overview",
+            "transformation": {
+                "fields": [
+                    "name",
+                    "url",
+                    "kind",
+                    "points",
+                    "ai_score",
+                    "github_verified",
+                    "github_stars",
+                    "github_language",
+                    "created_at"
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.data/
+data/
+apify_storage/
+storage/
+.cache/
+.git/
+tests/
+*.zip
+.env

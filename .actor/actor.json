@@ -1,0 +1,20 @@
+{
+    "actorSpecification": 1,
+    "name": "ai-tools-scraper-show-hn",
+    "title": "AI Tools Scraper — Show HN, Launch HN & GitHub",
+    "description": "Extract real AI tools and open-source projects from Hacker News (Show HN, Launch HN) and verified GitHub repositories, enriched with stars, language, topics and license.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-start"
+    },
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 512,
+    "defaultMemoryMbytes": 256,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "inputSchema": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

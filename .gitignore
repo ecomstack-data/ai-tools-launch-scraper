@@ -1,0 +1,20 @@
+# Local scrape output (datasets, dumps, stats)
+data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environments / secrets
+.env
+.venv/
+venv/
+
+# Apify local storage
+apify_storage/
+storage/
+.cache/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

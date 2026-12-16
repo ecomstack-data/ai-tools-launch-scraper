@@ -1,0 +1,80 @@
+{
+    "title": "AI Tools Scraper — Show HN, Launch HN & GitHub",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "queries": {
+            "title": "Search queries",
+            "type": "array",
+            "description": "Hacker News search queries run against the Algolia HN Search API. Each query returns up to 100 stories filtered by minPoints and days. Leave empty to use the built-in defaults.",
+            "editor": "stringList",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            },
+            "default": [
+                "Show HN AI",
+                "Launch HN",
+                "AI agent",
+                "LLM",
+                "AI tool",
+                "n8n automation",
+                "AI SaaS",
+                "chatbot",
+                "generative AI",
+                "AI workflow"
+            ],
+            "prefill": [
+                "Show HN AI",
+                "Launch HN",
+                "AI agent",
+                "LLM"
+            ]
+        },
+        "maxItems": {
+            "title": "Maximum number of items",
+            "type": "integer",
+            "description": "Maximum number of records pushed to the dataset after deduplication, quality filtering and sorting by Hacker News points.",
+            "default": 300,
+            "prefill": 300,
+            "minimum": 1,
+            "maximum": 5000,
+            "unit": "items"
+        },
+        "minPoints": {
+            "title": "Minimum HN points",
+            "type": "integer",
+            "description": "Only keep Hacker News stories with at least this many upvotes.",
+            "default": 5,
+            "prefill": 5,
+            "minimum": 0,
+            "maximum": 100000
+        },
+        "days": {
+            "title": "Look-back window (days)",
+            "type": "integer",
+            "description": "Only consider Hacker News stories created within the last N days.",
+            "default": 365,
+            "prefill": 365,
+            "minimum": 1,
+            "maximum": 3650,
+            "unit": "days"
+        },
+        "enrichGithub": {
+            "title": "Enrich GitHub repositories",
+            "type": "boolean",
+            "description": "Fetch stars, forks, primary language, topics, last push date, license and description from the GitHub API. Repositories are always verified to exist; when disabled, enrichment fields are left empty to save API calls.",
+            "default": true,
+            "prefill": true
+        },
+        "githubToken": {
+            "title": "GitHub token (optional)",
+            "type": "string",
+            "description": "Optional GitHub personal access token. Raises the GitHub API limit from 60 req/h (anonymous) to 5000 req/h. Never required: without a token the Actor still works and falls back gracefully when the anonymous limit is reached.",
+            "isSecret": true,
+            "editor": "textfield",
+            "nullable": true
+        }
+    },
+    "required": []
+}
