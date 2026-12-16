@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output schema of the AI Tools Scraper — Show HN, Launch HN & GitHub",
+    "description": "AI tools and open-source projects extracted from Hacker News (Show HN, Launch HN) and verified GitHub repositories, stored in the default dataset.",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Overview",
+            "description": "All scraped AI tools and GitHub repositories, including GitHub stars, language, topics and license, stored in the default dataset.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
